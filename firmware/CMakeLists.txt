@@ -34,6 +34,9 @@ enable_language(C ASM)
 # Create an executable object type
 add_executable(${CMAKE_PROJECT_NAME})
 
+# vscp-firmware (fetched, sets VSCP_FIRMWARE_SRC)
+include(cmake/vscp-firmware.cmake)
+
 # Add STM32CubeMX generated sources
 add_subdirectory(cmake/stm32cubemx)
 
@@ -48,15 +51,15 @@ target_sources(${CMAKE_PROJECT_NAME} PRIVATE
     ${CMAKE_CURRENT_SOURCE_DIR}/blinky.c
     ${CMAKE_CURRENT_SOURCE_DIR}/persist.c
     ${CMAKE_CURRENT_SOURCE_DIR}/vscp-can.c
-    ${CMAKE_CURRENT_SOURCE_DIR}/third-party/vscp-firmware/src/vscp-firmware.c
-    ${CMAKE_CURRENT_SOURCE_DIR}/third-party/vscp-firmware/src/vscp-firmware-helper.c
+    ${VSCP_FIRMWARE_SRC}/vscp-firmware.c
+    ${VSCP_FIRMWARE_SRC}/vscp-firmware-helper.c
 )
 
 # Add include paths
 target_include_directories(${CMAKE_PROJECT_NAME} PRIVATE
     # Add user defined include paths
     ${CMAKE_CURRENT_SOURCE_DIR}
-    ${CMAKE_CURRENT_SOURCE_DIR}/third-party/vscp-firmware/src
+    ${VSCP_FIRMWARE_SRC}
 )
 
 # Add project symbols (macros)

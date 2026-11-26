@@ -12,10 +12,10 @@ Install the tools on Debian/Ubuntu:
 sudo apt install gcc-arm-none-eabi libnewlib-arm-none-eabi cmake make
 ```
 
-Clone the repository with its VSCP firmware submodule and build:
+Clone the repository and build (the VSCP firmware is fetched by CMake):
 
 ```bash
-git clone --recurse-submodules https://github.com/grodansparadis/vscp-demo-can4vscp-stm32f103-blinky.git
+git clone https://github.com/grodansparadis/vscp-demo-can4vscp-stm32f103-blinky.git
 cd vscp-demo-can4vscp-stm32f103-blinky/firmware
 cmake -B build -DCMAKE_TOOLCHAIN_FILE=cmake/gcc-arm-none-eabi.cmake -DCMAKE_BUILD_TYPE=Release
 cmake --build build -j$(nproc)

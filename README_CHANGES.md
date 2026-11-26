@@ -1,4 +1,4 @@
-# Changes in vscp-demo-can4vscp-stm32f103
+# Changes in vscp-demo-can4vscp-stm32f103-blinky
 
 Every change that goes into a release is listed here, newest release first.
 Add each change under **Unreleased** when it is made. When a release is
@@ -10,5 +10,6 @@ tagged, rename **Unreleased** to the version and date, and start a new
 - First version of the firmware: VSCP Level I blinky node on CAN at 125 kbit/s for the STM32F103C8 Blue Pill, built with STM32CubeMX and CMake, with vscp-firmware as a submodule
 - Documentation for hardware, firmware, registers and testing
 - Host tests of the node logic and a build workflow
+- vscp-firmware is fetched with CMake FetchContent (pinned commit and SHA-256) instead of being a git submodule
 
 No release has been tagged yet.

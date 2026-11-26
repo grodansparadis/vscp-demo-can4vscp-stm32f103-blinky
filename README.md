@@ -1,8 +1,8 @@
-# vscp-demo-can4vscp-stm32f103
+# vscp-demo-can4vscp-stm32f103-blinky
 
-[![Build](https://github.com/grodansparadis/vscp-demo-can4vscp-stm32f103/actions/workflows/build.yml/badge.svg)](https://github.com/grodansparadis/vscp-demo-can4vscp-stm32f103/actions/workflows/build.yml)
+[![Build](https://github.com/grodansparadis/vscp-demo-can4vscp-stm32f103-blinky/actions/workflows/build.yml/badge.svg)](https://github.com/grodansparadis/vscp-demo-can4vscp-stm32f103-blinky/actions/workflows/build.yml)
 [![License](https://img.shields.io/badge/license-MIT-blue.svg)](LICENSE)
-![Last commit](https://img.shields.io/github/last-commit/grodansparadis/vscp-demo-can4vscp-stm32f103)
+![Last commit](https://img.shields.io/github/last-commit/grodansparadis/vscp-demo-can4vscp-stm32f103-blinky)
 
 The [VSCP](https://www.vscp.org) blinky demo for the STM32F103 "Blue Pill" as a
 **VSCP Level I node on CAN** (CAN4VSCP) at **125 kbit/s**.
@@ -18,7 +18,7 @@ for your own CAN4VSCP node.
 |---|---|
 | MCU | STM32F103C8T6 (Blue Pill), 64 KB flash, 20 KB RAM |
 | Transport | CAN, 125 kbit/s, extended frames (CAN4VSCP) |
-| VSCP stack | [vscp-firmware](https://github.com/grodansparadis/vscp-firmware) Level I (`vscp-firmware.c`), as a git submodule |
+| VSCP stack | [vscp-firmware](https://github.com/grodansparadis/vscp-firmware) Level I (`vscp-firmware.c`), fetched by CMake (FetchContent) |
 | Tools | STM32CubeMX project, CMake, GNU Arm Embedded Toolchain |
 | Size | About 19 KB flash, 2.5 KB RAM (release build) |
 
@@ -69,12 +69,13 @@ Install the tools (Debian/Ubuntu):
 sudo apt install gcc-arm-none-eabi libnewlib-arm-none-eabi cmake make
 ```
 
-Get the source. The VSCP firmware is a submodule, so clone with
-`--recurse-submodules`:
+Get the source. The VSCP firmware is fetched by CMake when the project is
+configured (the commit is set in `firmware/cmake/vscp-firmware.cmake`; use
+`-DFETCHCONTENT_SOURCE_DIR_VSCP_FIRMWARE=<path>` for a local checkout):
 
 ```bash
-git clone --recurse-submodules https://github.com/grodansparadis/vscp-demo-can4vscp-stm32f103.git
-cd vscp-demo-can4vscp-stm32f103/firmware
+git clone https://github.com/grodansparadis/vscp-demo-can4vscp-stm32f103-blinky.git
+cd vscp-demo-can4vscp-stm32f103-blinky/firmware
 ```
 
 Build:
@@ -88,7 +89,7 @@ This gives `build/firmware.elf`, `build/firmware.hex` and `build/firmware.bin`.
 Use `-DCMAKE_BUILD_TYPE=Debug` for a build to step through in a debugger.
 
 Ready-built firmware is attached to each run of the
-[Build workflow](https://github.com/grodansparadis/vscp-demo-can4vscp-stm32f103/actions/workflows/build.yml).
+[Build workflow](https://github.com/grodansparadis/vscp-demo-can4vscp-stm32f103-blinky/actions/workflows/build.yml).
 
 ## Flash
 
@@ -141,7 +142,7 @@ firmware/
   vscp-can.c / .h         VSCP events to and from CAN frames
   persist.c / .h          Settings in the last flash page
   vscp-projdefs.h         Project configuration (version, debug output)
-  third-party/vscp-firmware   The VSCP firmware (submodule)
+  cmake/vscp-firmware.cmake   Fetches the VSCP firmware (commit and hash)
 tests/                    Tests of the node logic that run on a PC
 docs/                     Documentation
 ```
