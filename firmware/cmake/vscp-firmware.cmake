@@ -9,8 +9,8 @@ include(FetchContent)
 
 FetchContent_Declare(
   vscp_firmware
-  URL https://codeload.github.com/grodansparadis/vscp-firmware/tar.gz/e5cdf450a3c21d7bca41cd68758c61b8838af972
-  URL_HASH SHA256=9ef790be6326a4f2b9ddd4043fb1460f77defea99ff8c4e8d862b8f2f39c25fe
+  URL https://codeload.github.com/grodansparadis/vscp-firmware/tar.gz/2f100c2b75420d8d949546f2152eb15c4672c7da
+  URL_HASH SHA256=30ff0852b10a106af5b8f255608b0e1d58395e88978c0e46cdb10005f2c3c95d
   SOURCE_SUBDIR __sources_only__ # Sources only, its own CMakeLists.txt is not used
   DOWNLOAD_EXTRACT_TIMESTAMP TRUE)
 

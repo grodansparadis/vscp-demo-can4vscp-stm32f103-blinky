@@ -11,5 +11,6 @@ tagged, rename **Unreleased** to the version and date, and start a new
 - Documentation for hardware, firmware, registers and testing
 - Host tests of the node logic and a build workflow
 - vscp-firmware is fetched with CMake FetchContent (pinned commit and SHA-256) instead of being a git submodule
+- vscp-firmware pin moved to 2f100c2b (version 26.11.22), with the regenerated VSCP class and type headers
 
 No release has been tagged yet.
