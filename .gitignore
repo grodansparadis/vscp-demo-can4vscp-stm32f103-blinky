@@ -61,3 +61,6 @@ build-*/
 # STM32CubeMX leftovers
 Backup/
 .mxproject
+
+# PDF manual made locally (docs tools/make-pdf.mjs)
+/docs/vscp-demo-can4vscp-stm32f103-blinky.pdf

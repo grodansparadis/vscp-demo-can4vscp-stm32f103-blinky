@@ -5,3 +5,5 @@
 * [Registers, events and the decision matrix](./registers.md)
 * [Testing the node from a PC](./testing.md)
 * [VSCP documentation](https://docs.vscp.org)
+* [Whole manual (print)](print.md)
+* [Manual as PDF](https://github.com/grodansparadis/vscp-demo-can4vscp-stm32f103-blinky/releases/download/docs-latest/vscp-demo-can4vscp-stm32f103-blinky.pdf)

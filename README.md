@@ -164,3 +164,10 @@ ctest --test-dir build-tests --output-on-failure
 
 MIT, see [LICENSE](LICENSE). The STM32 HAL and CMSIS in `firmware/Drivers`
 have their own licenses, see the files there.
+
+## Manual as PDF
+
+The whole manual is available as a PDF:
+[vscp-demo-can4vscp-stm32f103-blinky.pdf](https://github.com/grodansparadis/vscp-demo-can4vscp-stm32f103-blinky/releases/download/docs-latest/vscp-demo-can4vscp-stm32f103-blinky.pdf) (latest, made from the docs on main).
+Every release includes the PDF manual of its own version, made by the
+**PDF manual** workflow; see [docs/tools/README.md](docs/tools/README.md).
