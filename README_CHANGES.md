@@ -7,6 +7,7 @@ tagged, rename **Unreleased** to the version and date, and start a new
 
 ## Unreleased
 
+- Docs: link to the documentation at the top of the README
 - First version of the firmware: VSCP Level I blinky node on CAN at 125 kbit/s for the STM32F103C8 Blue Pill, built with STM32CubeMX and CMake, with vscp-firmware as a submodule
 - Documentation for hardware, firmware, registers and testing
 - Host tests of the node logic and a build workflow

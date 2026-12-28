@@ -4,6 +4,8 @@
 [![License](https://img.shields.io/badge/license-MIT-blue.svg)](LICENSE)
 ![Last commit](https://img.shields.io/github/last-commit/grodansparadis/vscp-demo-can4vscp-stm32f103-blinky)
 
+**Documentation:** [docs](docs/README.md)
+
 The [VSCP](https://www.vscp.org) blinky demo for the STM32F103 "Blue Pill" as a
 **VSCP Level I node on CAN** (CAN4VSCP) at **125 kbit/s**.
 
