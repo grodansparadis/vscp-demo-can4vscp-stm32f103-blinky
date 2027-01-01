@@ -3,7 +3,7 @@
   with CAN4VSCP (VSCP Level I over CAN).
 
   The MIT License (MIT)
-  Copyright (C) 2000-2026 Ake Hedman, the VSCP project <info@vscp.org>
+  Copyright (C) 2000-2027 Ake Hedman, the VSCP project <info@vscp.org>
 
   Permission is hereby granted, free of charge, to any person obtaining a copy
   of this software and associated documentation files (the "Software"), to deal
